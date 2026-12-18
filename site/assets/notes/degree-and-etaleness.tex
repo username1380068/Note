@@ -22,36 +22,39 @@
 {\color{accent}\hrule height .6pt}
 \vspace{.65em}
 
-Let \(g\colon X\to X\) be a finite surjective endomorphism of a normal variety over a field \(k\). Let \(T\subseteq X\) be an integral closed subvariety with \(g(T)=T\). Write \(h=g|_T\colon T\to T\) and \(d=\deg g\).
+Let \(f\colon X\to X\) be a finite surjective endomorphism of a normal variety over a field \(k\). Let \(T\subseteq X\) be an integral closed subvariety with \(f(T)=T\). Write \(g=f|_T\colon T\to T\), and let \(\eta_T\) be the generic point of \(T\).
 
-\heading{Proposition}Suppose that \(\deg h=d\). Then \(g\) is étale over a neighbourhood of the generic point \(\eta_T\) if and only if \(h\) is separable. In this case, \(g^{-1}(T)=T\) set-theoretically.
+\heading{Proposition}Suppose that \(\deg g=\deg f\). If \(\operatorname{char}k=p>0\), assume in addition that \({\gcd(p,\deg f)=1}\). Then \(f\) is étale over a neighbourhood of \(\eta_T\) and \(f^{-1}(T)=T\) set-theoretically.
 
 \begin{proof}
-Choose a geometric point \(\bar\eta_T=\operatorname{Spec}\Omega\) over \(\eta_T\). The points of \(h^{-1}(\bar\eta_T)\) correspond to the embeddings \(\sigma\colon k(T)\hookrightarrow\Omega\) for which \(\sigma\circ h^*\) is the given inclusion \(k(T)\hookrightarrow\Omega\). Hence
+Set \(d=\deg f=\deg g\). In characteristic \(p>0\), the inseparable degree of the extension \(k(T)/g^*k(T)\) is a power \(p^e\). Thus
 \[
-  \deg_{\mathrm{sep}}h
-    =\#h^{-1}(\bar\eta_T)
-    \leq\#g^{-1}(\bar\eta_T)
-    \leq d.
+  d=\deg g=\deg_{\mathrm{sep}}g\cdot p^e.
 \]
-The first inequality follows from the inclusion of fibres. Since \(X\) is normal, \sgaref{} gives the last inequality, with equality precisely when \(g\) is étale over a neighbourhood of \(\eta_T\).
+Since \(p\) does not divide \(d\), we have \(e=0\). Hence \(g\) is separable. In characteristic zero this is automatic.
 
-If \(h\) is separable, then \(\deg_{\mathrm{sep}}h=\deg h=d\), so equality holds throughout. In particular, every point above \(\eta_T\) lies on \(T\). By \goingdown, every irreducible component of \(g^{-1}(T)\) dominates \(T\), so \(g^{-1}(T)=T\) as sets. Conversely, if \(g\) is étale over \(\eta_T\), the residue field extension at the source point \(\eta_T\) is separable. This is exactly the extension induced by \(h\).
+Choose a geometric point \(\bar\eta_T\) over \(\eta_T\). Since \(g\) is separable of degree \(d\), its geometric generic fibre consists of \(d\) distinct points. As \(g=f|_T\), we have
+\[
+  d=\#g^{-1}(\bar\eta_T)\leq\#f^{-1}(\bar\eta_T)\leq d.
+\]
+The last inequality follows from \sgaref{}, since \(X\) is normal. Equality holds throughout, so the same theorem shows that \(f\) is étale over a neighbourhood of \(\eta_T\).
+
+Equality of the two fibre cardinalities shows that every point above \(\eta_T\) lies on \(T\). By \goingdown, every irreducible component of \(f^{-1}(T)\) dominates \(T\), so its generic point lies on \(T\). Since \(f(T)=T\), we conclude that \(f^{-1}(T)=T\) as sets.
 \end{proof}
+
+Under the degree equality, the proof works whenever \(g\) is separable. Conversely, if \(f\) is étale over \(\eta_T\), then the residue field extension \(k(T)/g^*k(T)\) is separable.
 
 \heading{A separable map with an inseparable restriction}Suppose \(\operatorname{char}k=p>0\). Consider
 \[
-  g\colon\mathbb A_k^2\to\mathbb A_k^2,\qquad
+  f\colon\mathbb A_k^2\to\mathbb A_k^2,\qquad
   (x,y)\longmapsto(x^p+xy,y).
 \]
-In target coordinates \((u,v)\), the source algebra is \(k[u,v][x]/(x^p+vx-u)\). Thus \(g\) is finite flat of degree \(p\). Its Jacobian determinant is \(y\), so \(g\) is étale away from the line \(T=V(y)\) and ramified everywhere on \(T\).
+In target coordinates \((u,v)\), the source algebra is \(k[u,v][x]/(x^p+vx-u)\). Thus \(f\) is finite flat of degree \(p\). Its Jacobian determinant is \(y\), so \(f\) is étale away from the line \(T=V(y)\) and ramified everywhere on \(T\).
 
-Since \(g^*v=y\), the line is totally invariant, even scheme-theoretically. The restriction \(h(x)=x^p\) is purely inseparable of degree \(p=\deg g\). Setting \(v=0\) and taking \(\Omega=\overline{k(u)}\), we obtain \(x^p-u=(x-u^{1/p})^p\). Thus
+Since \(f^*v=y\), the line is totally invariant, even scheme-theoretically. The restriction \(g(x)=x^p\) is purely inseparable of degree \(p=\deg f\). Setting \(v=0\) and taking \(\Omega=\overline{k(u)}\), we obtain \(x^p-u=(x-u^{1/p})^p\). Thus
 \[
-  g^{-1}(\bar\eta_T)\simeq
+  f^{-1}(\bar\eta_T)\simeq
   \operatorname{Spec}\bigl(\Omega[\varepsilon]/(\varepsilon^p)\bigr).
 \]
-The fibre has length \(p\) but only one geometric point. Although \(g\) is separable and \(\deg h=\deg g\), it is ramified over \(\eta_T\).
-
-\heading{Application to iterates}Let \(g=f^\ell\) for a finite surjective endomorphism \(f\) and an integer \(\ell>0\). Suppose that \(f^\ell(T)=T\) and \(\deg(f^\ell|_T)=(\deg f)^\ell\). In characteristic zero, \(f^\ell\) is then étale over a neighbourhood of \(\eta_T\). In characteristic \(p>0\), the same holds if \({\gcd(p,\deg f)=1}\), since the inseparable degree of \(f^\ell|_T\) is a power of \(p\) dividing \((\deg f)^\ell\).
+The fibre has length \(p\) but only one geometric point. Although \(f\) is separable and \(\deg g=\deg f\), it is ramified over \(\eta_T\).
 \end{document}
