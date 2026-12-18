@@ -1,7 +1,7 @@
-\documentclass[12pt,a4paper]{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[margin=28mm,top=26mm,bottom=25mm]{geometry}
+\usepackage[margin=25mm,top=21mm,bottom=20mm]{geometry}
 \usepackage{amsmath,amsthm}
 \usepackage{newpxtext,newpxmath}
 \usepackage{microtype,xcolor}
@@ -10,11 +10,13 @@
   pdftitle={When Does Degree Equality Imply Étaleness?}]{hyperref}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{.5em}
-\linespread{1.06}
+\setlength{\parskip}{.4em}
+\linespread{1.04}
 \newcommand{\heading}[1]{\par\smallskip\textcolor{accent}{\textbf{#1.}}\enspace}
 \newcommand{\sgaref}{\href{https://arxiv.org/pdf/math/0206203\#page=36}{SGA~1, Exposé~I, Théorème~10.11}}
 \newcommand{\goingdown}{\href{https://stacks.math.columbia.edu/tag/00H8}{going down}}
+\newcommand{\pushpull}{\href{https://stacks.math.columbia.edu/tag/02RH}{projection formula}}
+\newcommand{\ramified}{\href{https://stacks.math.columbia.edu/tag/02GF}{ramified}}
 
 \begin{document}
 {\LARGE\bfseries When Does Degree Equality Imply Étaleness?\par}
@@ -53,4 +55,16 @@ Since \(f^*v=y\), the line is totally invariant, even scheme-theoretically. The 
   \operatorname{Spec}\bigl(\Omega[\varepsilon]/(\varepsilon^p)\bigr).
 \]
 The fibre has length \(p\) but only one geometric point. Although \(f\) is separable and \(\deg g=\deg f\), it is ramified over \(\eta_T\).
+
+\heading{Ramification along a prime divisor}Suppose that \(T\) is a prime divisor and \(f^{-1}(T)=T\) as sets. If \(g\) is separable, as is automatic in characteristic zero, then
+\[
+  f\text{ is ramified along }T \quad\Longleftrightarrow\quad \deg g<\deg f.
+\]
+\begin{proof}
+By normality, the local ring at \(\eta_T\) is a discrete valuation ring. Thus \(f\) is flat over \(\eta_T\), since finite torsion-free modules over this ring are free. The \pushpull{} gives \(f_*f^*T=(\deg f)T\). Since \(f^*T\) is supported on \(T\) and \(f_*T=(\deg g)T\), we obtain
+\[
+  f^*T=\frac{\deg f}{\deg g}\,T.
+\]
+This formula requires neither separability nor a \(\mathbb Q\)-Cartier hypothesis on \(T\). The coefficient of \(T\) is the ramification index. Since \(g\) is separable, so is the residue field extension at \(\eta_T\). Hence \(f\) is \ramified{} at \(\eta_T\) exactly when this index exceeds \(1\).
+\end{proof}
 \end{document}
