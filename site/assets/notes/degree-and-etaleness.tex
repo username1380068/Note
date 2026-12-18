@@ -27,19 +27,15 @@ Let \(f\colon X\to X\) be a finite surjective endomorphism of a normal variety o
 \heading{Proposition}Suppose that \(\deg g=\deg f\). If \(\operatorname{char}k=p>0\), assume in addition that \({\gcd(p,\deg f)=1}\). Then \(f\) is étale over a neighbourhood of \(\eta_T\) and \(f^{-1}(T)=T\) set-theoretically.
 
 \begin{proof}
-Set \(d=\deg f=\deg g\). In characteristic \(p>0\), the inseparable degree of the extension \(k(T)/g^*k(T)\) is a power \(p^e\). Thus
-\[
-  d=\deg g=\deg_{\mathrm{sep}}g\cdot p^e.
-\]
-Since \(p\) does not divide \(d\), we have \(e=0\). Hence \(g\) is separable. In characteristic zero this is automatic.
+The restriction \(g\) is separable. This is automatic in characteristic zero. In characteristic \(p>0\), the inseparable degree of \(g\) is a power of \(p\) dividing \(\deg g=\deg f\), so it must be \(1\).
 
-Choose a geometric point \(\bar\eta_T\) over \(\eta_T\). Since \(g\) is separable of degree \(d\), its geometric generic fibre consists of \(d\) distinct points. As \(g=f|_T\), we have
+Let \(\bar\eta_T\) be a geometric point over \(\eta_T\). The geometric generic fibre of \(g\) consists of \(\deg g\) distinct points, all of which lie in the fibre of \(f\) over \(\bar\eta_T\). Thus
 \[
-  d=\#g^{-1}(\bar\eta_T)\leq\#f^{-1}(\bar\eta_T)\leq d.
+  \deg g\leq\#f^{-1}(\bar\eta_T)\leq\deg f.
 \]
-The last inequality follows from \sgaref{}, since \(X\) is normal. Equality holds throughout, so the same theorem shows that \(f\) is étale over a neighbourhood of \(\eta_T\).
+The second inequality follows from \sgaref{}, since \(X\) is normal. As \(\deg g=\deg f\), both inequalities are equalities. By the same theorem, \(f\) is étale over a neighbourhood of \(\eta_T\).
 
-Equality of the two fibre cardinalities shows that every point above \(\eta_T\) lies on \(T\). By \goingdown, every irreducible component of \(f^{-1}(T)\) dominates \(T\), so its generic point lies on \(T\). Since \(f(T)=T\), we conclude that \(f^{-1}(T)=T\) as sets.
+Equality on the left shows that every point above \(\eta_T\) lies on \(T\). By \goingdown, every irreducible component of \(f^{-1}(T)\) dominates \(T\), so its generic point lies on \(T\). Since \(f(T)=T\), we conclude that \(f^{-1}(T)=T\) as sets.
 \end{proof}
 
 Under the degree equality, the proof works whenever \(g\) is separable. Conversely, if \(f\) is étale over \(\eta_T\), then the residue field extension \(k(T)/g^*k(T)\) is separable.
