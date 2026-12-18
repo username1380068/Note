@@ -1,0 +1,57 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=28mm,top=26mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype,xcolor}
+\definecolor{accent}{HTML}{893728}
+\usepackage[unicode,colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdftitle={When Does Degree Equality Imply Étaleness?}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.5em}
+\linespread{1.06}
+\newcommand{\heading}[1]{\par\smallskip\textcolor{accent}{\textbf{#1.}}\enspace}
+\newcommand{\sgaref}{\href{https://arxiv.org/pdf/math/0206203\#page=36}{SGA~1, Exposé~I, Théorème~10.11}}
+\newcommand{\goingdown}{\href{https://stacks.math.columbia.edu/tag/00H8}{going down}}
+
+\begin{document}
+{\LARGE\bfseries When Does Degree Equality Imply Étaleness?\par}
+\vspace{.3em}
+{\color{accent}\hrule height .6pt}
+\vspace{.65em}
+
+Let \(g\colon X\to X\) be a finite surjective endomorphism of a normal variety over a field \(k\). Let \(T\subseteq X\) be an integral closed subvariety with \(g(T)=T\). Write \(h=g|_T\colon T\to T\) and \(d=\deg g\).
+
+\heading{Proposition}Suppose that \(\deg h=d\). Then \(g\) is étale over a neighbourhood of the generic point \(\eta_T\) if and only if \(h\) is separable. In this case, \(g^{-1}(T)=T\) set-theoretically.
+
+\begin{proof}
+Choose a geometric point \(\bar\eta_T=\operatorname{Spec}\Omega\) over \(\eta_T\). The points of \(h^{-1}(\bar\eta_T)\) correspond to the embeddings \(\sigma\colon k(T)\hookrightarrow\Omega\) for which \(\sigma\circ h^*\) is the given inclusion \(k(T)\hookrightarrow\Omega\). Hence
+\[
+  \deg_{\mathrm{sep}}h
+    =\#h^{-1}(\bar\eta_T)
+    \leq\#g^{-1}(\bar\eta_T)
+    \leq d.
+\]
+The first inequality follows from the inclusion of fibres. Since \(X\) is normal, \sgaref{} gives the last inequality, with equality precisely when \(g\) is étale over a neighbourhood of \(\eta_T\).
+
+If \(h\) is separable, then \(\deg_{\mathrm{sep}}h=\deg h=d\), so equality holds throughout. In particular, every point above \(\eta_T\) lies on \(T\). By \goingdown, every irreducible component of \(g^{-1}(T)\) dominates \(T\), so \(g^{-1}(T)=T\) as sets. Conversely, if \(g\) is étale over \(\eta_T\), the residue field extension at the source point \(\eta_T\) is separable. This is exactly the extension induced by \(h\).
+\end{proof}
+
+\heading{A separable map with an inseparable restriction}Suppose \(\operatorname{char}k=p>0\). Consider
+\[
+  g\colon\mathbb A_k^2\to\mathbb A_k^2,\qquad
+  (x,y)\longmapsto(x^p+xy,y).
+\]
+In target coordinates \((u,v)\), the source algebra is \(k[u,v][x]/(x^p+vx-u)\). Thus \(g\) is finite flat of degree \(p\). Its Jacobian determinant is \(y\), so \(g\) is étale away from the line \(T=V(y)\) and ramified everywhere on \(T\).
+
+Since \(g^*v=y\), the line is totally invariant, even scheme-theoretically. The restriction \(h(x)=x^p\) is purely inseparable of degree \(p=\deg g\). Setting \(v=0\) and taking \(\Omega=\overline{k(u)}\), we obtain \(x^p-u=(x-u^{1/p})^p\). Thus
+\[
+  g^{-1}(\bar\eta_T)\simeq
+  \operatorname{Spec}\bigl(\Omega[\varepsilon]/(\varepsilon^p)\bigr).
+\]
+The fibre has length \(p\) but only one geometric point. Although \(g\) is separable and \(\deg h=\deg g\), it is ramified over \(\eta_T\).
+
+\heading{Application to iterates}Let \(g=f^\ell\) for a finite surjective endomorphism \(f\) and an integer \(\ell>0\). Suppose that \(f^\ell(T)=T\) and \(\deg(f^\ell|_T)=(\deg f)^\ell\). In characteristic zero, \(f^\ell\) is then étale over a neighbourhood of \(\eta_T\). In characteristic \(p>0\), the same holds if \(p\nmid\deg f\), since the inseparable degree of \(f^\ell|_T\) is a power of \(p\) dividing \((\deg f)^\ell\).
+\end{document}
